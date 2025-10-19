@@ -1,0 +1,39 @@
+@use "sass:color";
+@use "../variables" as *;
+@use "../mixin" as *;
+.scroll-top {
+  position: fixed;
+  bottom: $spacing-lg;
+  right: $spacing-lg;
+  width: $spacing-vlg;
+  height: $spacing-vlg;
+  border-radius: 50%;
+  border: none;
+
+  background: $color-primary;
+  color: $color-bg;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: $font-size-vlg;
+  cursor: pointer;
+  opacity: 0.85;
+
+  @include soft-shadow(rgba(0, 0, 0, 0.2), 4px, 15px);
+  @include smooth-transition;
+  backdrop-filter: blur(6px);
+
+  &:hover {
+    background: $color-primary-hover;
+    transform: scale(1.15) rotate(5deg);
+    opacity: 1;
+    @include soft-shadow(rgba(0, 0, 0, 0.25), 6px, 18px);
+  }
+
+  &:active {
+    transform: scale(0.92);
+    background: color.adjust($color-primary, $lightness: -10%);
+  }
+}

@@ -1,0 +1,58 @@
+@use "../variables" as *;
+@use "../mixin" as *;
+.experience-item,
+.education-item {
+  margin-bottom: $spacing-md;
+  padding: $spacing-md;
+  background: $color-bg;
+  border-radius: $spacing-sm;
+  border-left: 4px solid $color-primary;
+  @include soft-shadow(rgba(0, 0, 0, 0.05), 2px, 5px);
+  @include smooth-transition;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  cursor: pointer;
+
+  &:hover {
+    border-left-width: 6px;
+    transform: translateX(12px);
+    @include soft-shadow(rgba(0, 0, 0, 0.1), 6px, 16px);
+  }
+
+  &:active {
+    transform: translateX(6px) scale(0.98);
+  }
+
+  h3 {
+    color: $text-color;
+    font-size: $font-size-lg;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+
+  .company,
+  .institution {
+    font-weight: bold;
+    color: $color-primary;
+    font-size: $font-size-md;
+    transition: color 0.3s ease;
+  }
+
+  &:hover {
+    .company,
+    .institution {
+      color: $color-primary-hover;
+    }
+  }
+
+  .date {
+    color: #666;
+    font-style: italic;
+    font-size: $font-size-sm;
+    margin-top: 5px;
+  }
+}

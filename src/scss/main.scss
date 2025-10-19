@@ -1,0 +1,15 @@
+
+@use "./variables" as *;
+@use "./mixin" as *;
+
+
+@use "./video" as *;
+@use "./responsiveness" as *;
+@use "./general" as *;
+
+@use "./components/about" as *;
+@use "./components/expedu" as *;
+@use "./components/skills" as *;
+@use "./components/header" as *;
+@use "./components/projects" as *;
+@use "./components/scroll" as *;

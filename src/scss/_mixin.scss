@@ -1,0 +1,14 @@
+@use "./variables" as *;
+
+@mixin soft-shadow($color: rgba(0, 0, 0, 0.15), $y: 4px, $blur: 12px) {
+  box-shadow: 0 $y $blur $color;
+}
+
+@mixin glassy($alpha: 0.25, $blur: 5px) {
+  background: rgba(255, 255, 255, $alpha);
+  backdrop-filter: blur($blur);
+}
+
+@mixin smooth-transition($time: 0.3s) {
+  transition: all $time ease;
+}

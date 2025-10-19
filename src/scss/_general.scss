@@ -1,0 +1,91 @@
+@use "./variables" as *;
+@use "./mixin" as *;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-stack;
+  line-height: 1.6;
+  color: $text-color;
+  background: $bg-gradient;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-inline: $spacing-md;
+  padding-bottom: $spacing-md;
+  scroll-behavior: smooth;
+}
+
+.container {
+  width: 100%;
+  max-width: $standard-max-width;
+  background: $color-bg;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 0;
+  @include soft-shadow(rgba(0, 0, 0, 0.1), 8px, 30px);
+  @include smooth-transition;
+
+  &:hover {
+    transform: translateY(-8px);
+    @include soft-shadow(rgba(0, 0, 0, 0.15), 15px, 40px);
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+  padding: $spacing-vlg;
+  margin: $spacing-md auto 0;
+  max-width: $standard-max-width;
+}
+
+.section {
+  background: $color-bg;
+  border: 1px solid rgba($color-primary, 0.1);
+  border-radius: $spacing-sm;
+  padding: $spacing-md;
+  @include smooth-transition;
+
+  &:hover {
+    transform: translateX($spacing-sm);
+    background: rgba($color-primary, 0.03);
+    border-color: rgba($color-primary, 0.2);
+  }
+
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    color: $color-primary;
+    font-size: $font-size-vlg;
+    padding-bottom: $spacing-sm;
+    margin-bottom: $spacing-md;
+    border-bottom: 2px solid $color-primary;
+    cursor: pointer;
+    transition: color 0.3s ease;
+
+    &::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: $color-primary;
+      transition: background 0.3s ease;
+    }
+
+    &:hover {
+      color: $color-primary-hover;
+
+      &::before {
+        background: $color-primary-hover;
+      }
+    }
+  }
+}
